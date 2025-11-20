@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Komfeti - Online Giyim Mağazası</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #f7f7f7;
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background-color: #111827;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 16px;
+            font-size: 0.95rem;
+        }
+
+        nav a {
+            color: #e5e7eb;
+        }
+
+        nav a:hover {
+            color: #f97316;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 14px;
+            padding: 24px 24px 28px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 10px 14px;
+            }
+
+            main {
+                padding: 14px;
+            }
+
+            nav ul {
+                gap: 10px;
+                font-size: 0.85rem;
+            }
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            color: #4b5563;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: #f97316;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background-color: #111827;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #020617;
+        }
+
+        .hero-right {
+            border-radius: 12px;
+            border: 1px dashed #e5e7eb;
+            padding: 16px;
+            background: linear-gradient(135deg, #fef3c7, #fee2e2);
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 14px;
+        }
+
+        .section-sub {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 18px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        @media (max-width: 1000px) {
+            .products-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .product-image {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 6px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .product-desc {
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+
+        .product-size {
+            color: #4b5563;
+            font-size: 0.8rem;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: #16a34a;
+            margin-top: 4px;
+        }
+
+        .product-actions {
+            margin-top: 8px;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background-color: #22c55e;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #16a34a;
+        }
+
+        .about {
+            margin-top: 26px;
+            background: white;
+            border-radius: 12px;
+            padding: 18px 20px;
+            font-size: 0.9rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .contact {
+            margin-top: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 18px 20px;
+            font-size: 0.9rem;
+            color: #4b5563;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .contact {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact strong {
+            color: #111827;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            color: #6b7280;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 7px 9px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .contact-form button {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: none;
+            background-color: #111827;
+            color: white;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6b7280;
+            padding: 16px;
+            margin-top: 26px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Komfeti</div>
+    <nav>
+        <ul>
+            <li><a href="#anasayfa">Ana Sayfa</a></li>
+            <li><a href="#urunler">Ürünler</a></li>
+            <li><a href="#hakkimizda">Hakkımızda</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="anasayfa">
+    <section class="hero">
+        <div>
+            <span class="badge">Yeni sezon • Online sipariş</span>
+            <h1>Komfeti ile günlük şıklık ve konfor bir arada.</h1>
+            <p>
+                Komfeti, özenle seçilmiş parçalarla hem rahat hem de stil sahibi
+                kombinler sunar. WhatsApp üzerinden hızlı ve kolay sipariş verebilirsiniz.
+            </p>
+            <a href="#urunler" class="btn-primary">Ürünleri İncele</a>
+        </div>
+        <div class="hero-right">
+            <strong>Nasıl sipariş verebilirsiniz?</strong>
+            <p style="margin-top:6px;">
+                Beğendiğiniz ürünü seçin, <strong>"WhatsApp ile sipariş ver"</strong> butonuna tıklayın.
+                Ürün adı otomatik olarak mesajda hazır olacak. Sadece beden ve adres bilgilerinizi yazmanız yeterli.
+            </p>
+        </div>
+    </section>
+
+    <section id="urunler">
+        <h2 class="section-title">Öne Çıkan Ürünler</h2>
+        <p class="section-sub">
+            Aşağıdaki ürünler örnek olarak eklenmiştir. İsterseniz ürün isimlerini, açıklamalarını ve fiyatlarını güncelleyebilirsiniz.
+        </p>
+
+        <div class="products-grid">
+            <!-- ÜRÜN 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    Ürün görseli alanı<br>(fotoğraf daha sonra eklenebilir)
+                </div>
+                <div class="product-name">Basic Oversize T-Shirt</div>
+                <div class="product-desc">Pamuklu kumaş, unisex, günlük kullanım.</div>
+                <div class="product-size">Bedenler: S / M / L / XL</div>
+                <div class="product-price">₺249</div>
+                <div class="product-actions">
+                    <a
+                        class="btn-whatsapp"
+                        href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20Komfeti%27den%20Basic%20Oversize%20T-Shirt%20urununu%20satın%20almak%20istiyorum."
+                        target="_blank"
+                    >WhatsApp ile sipariş ver</a>
+                </div>
+            </div>
+
+            <!-- ÜRÜN 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    Ürün görseli alanı
+                </div>
+                <div class="product-name">Yüksek Bel Mom Jean</div>
+                <div class="product-desc">Açık mavi, rahat kalıp, yüksek bel jean.</div>
+                <div class="product-size">Bedenler: 36 / 38 / 40</div>
+                <div class="product-price">₺549</div>
+                <div class="product-actions">
+                    <a
+                        class="btn-whatsapp"
+                        href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20Komfeti%27den%20Yuksek%20Bel%20Mom%20Jean%20urununu%20satın%20almak%20istiyorum."
+                        target="_blank"
+                    >WhatsApp ile sipariş ver</a>
+                </div>
+            </div>
+
+            <!-- ÜRÜN 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    Ürün görseli alanı
+                </div>
+                <div class="product-name">Kapüşonlu Sweatshirt</div>
+                <div class="product-desc">İçi yumuşak, oversize, sezonluk sweatshirt.</div>
+                <div class="product-size">Bedenler: S / M / L</div>
+                <div class="product-price">₺399</div>
+                <div class="product-actions">
+                    <a
+                        class="btn-whatsapp"
+                        href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20Komfeti%27den%20Kapusonlu%20Sweatshirt%20urununu%20satın%20almak%20istiyorum."
+                        target="_blank"
+                    >WhatsApp ile sipariş ver</a>
+                </div>
+            </div>
+
+            <!-- ÜRÜN 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    Ürün görseli alanı
+                </div>
+                <div class="product-name">Çiçek Desenli Midi Elbise</div>
+                <div class="product-desc">Belden oturtmalı, yazlık midi elbise.</div>
+                <div class="product-size">Bedenler: S / M</div>
+                <div class="product-price">₺629</div>
+                <div class="product-actions">
+                    <a
+                        class="btn-whatsapp"
+                        href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20Komfeti%27den%20Cicek%20Desenli%20Midi%20Elbise%20urununu%20satın%20almak%20istiyorum."
+                        target="_blank"
+                    >WhatsApp ile sipariş ver</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hakkimizda">
+        <div class="about">
+            <h2 class="section-title">Hakkımızda</h2>
+            <p>
+                Komfeti, konforlu ve şık parçaları bir araya getiren butik bir giyim mağazasıdır.
+                Amacımız, her gün giyebileceğiniz ama sıradan hissettirmeyen kombinler sunmak.
+            </p>
+            <p style="margin-top:8px;">
+                Mağazamızda denediğiniz parçaları artık online olarak da görebilir,
+                WhatsApp üzerinden hızlıca sipariş verebilirsiniz.
+            </p>
+        </div>
+    </section>
+
+    <section id="iletisim">
+        <div class="contact">
+            <div>
+                <h2 class="section-title">İletişim</h2>
+                <p style="margin-bottom:10px;">
+                    Aşağıdaki bilgiler örnek olarak yazılmıştır. Gerçek mağaza bilgilerine göre
+                    düzenleyebilirsiniz.
+                </p>
+                <p><strong>Adres:</strong><br>
+                    Örnek Cad. No: 10, Çankaya / Ankara
+                </p>
+                <p style="margin-top:6px;"><strong>Telefon (WhatsApp):</strong><br>
+                    0 (5XX) XXX XX XX
+                </p>
+                <p style="margin-top:6px;"><strong>E-posta:</strong><br>
+                    info@komfeti.com
+                </p>
+                <p style="margin-top:6px;"><strong>Çalışma Saatleri:</strong><br>
+                    Pazartesi - Cumartesi: 10.00 - 20.00
+                </p>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="font-size:1rem; margin-bottom:8px;">Mesaj Bırakın</h3>
+                <label>Adınız Soyadınız</label>
+                <input type="text" placeholder="Adınızı girin">
+                <label>E-posta</label>
+                <input type="email" placeholder="ornek@mail.com">
+                <label>Mesajınız</label>
+                <textarea placeholder="Sorunuzu veya talebinizi yazabilirsiniz."></textarea>
+                <button type="button">Gönder (örnek form)</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2025 Komfeti • Tüm hakları saklıdır.
+</footer>
+
+</body>
+</html>
